@@ -51,7 +51,6 @@ lint.linters_by_ft = {
 	python = { "pylint" },
 	rust = { "bacon" },
 	sql = { "sqlfluff" },
-
 	go = { "golangcilint" },
 }
 
@@ -60,11 +59,11 @@ vim.keymap.set("n", "<leader>e", function()
 	vim.diagnostic.open_float(nil, { focus = false })
 end, { desc = "Show diagnostic" })
 
-vim.keymap.set("n", "<leader>[", function()
+vim.keymap.set("n", "<leader>,", function()
 	vim.diagnostic.jump({ count = -1, float = true })
 end, { desc = "Previous diagnostic" })
 
-vim.keymap.set("n", "<leader>]", function()
+vim.keymap.set("n", "<leader>.", function()
 	vim.diagnostic.jump({ count = 1, float = true })
 end, { desc = "Next diagnostic" })
 

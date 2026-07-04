@@ -21,7 +21,7 @@ return {
 					accept_word = "<C-w>",
 					accept_line = "<C-l>",
 					prev = "<C-p>",
-					dismiss = "<C-x>",
+					dismiss = "<C-c>",
 				},
 			},
 

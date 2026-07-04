@@ -18,11 +18,16 @@ cmp.setup({
 		{ name = "nvim_lsp", keyword_length = 3 },
 		{ name = "luasnip", keyword_length = 2 },
 		{ name = "buffer", keyword_length = 3 },
-		{ name = "copilot", group_index = 2 },
 	}),
 	window = {
-		completion = cmp.config.window.bordered(),
-		documentation = cmp.config.window.bordered(),
+		completion = {
+			border = "none",
+			winhighlight = "Normal:CmpCmdlineMenu,FloatBorder:CmpCmdlineBorder,CursorLine:CmpCmdlineSel,Search:None",
+		},
+		documentation = {
+			border = "rounded",
+			winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder",
+		},
 	},
 	formatting = {
 		fields = { "menu", "abbr", "kind" },
@@ -56,6 +61,17 @@ cmp.setup.cmdline({ "/", "?" }, {
 	sources = {
 		{ name = "buffer" },
 	},
+	window = {
+		completion = {
+			border = "none",
+			winhighlight = table.concat({
+				"Normal:CmpCmdlineMenu",
+				"FloatBorder:CmpCmdlineBorder",
+				"CursorLine:CmpCmdlineSel",
+				"Search:None",
+			}, ","),
+		},
+	},
 })
 
 -- Use cmdline & path source for ':' (if you enabled `native_menu`, this won't work anymore).
@@ -66,4 +82,15 @@ cmp.setup.cmdline(":", {
 	}, {
 		{ name = "cmdline" },
 	}),
+	window = {
+		completion = {
+			border = "none",
+			winhighlight = table.concat({
+				"Normal:CmpCmdlineMenu",
+				"FloatBorder:CmpCmdlineBorder",
+				"CursorLine:CmpCmdlineSel",
+				"Search:None",
+			}, ","),
+		},
+	},
 })
