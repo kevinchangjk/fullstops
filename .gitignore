@@ -3,3 +3,4 @@ nvim/undodir/
 nvim/configs/vale/styles/*
 **/.venv
 **/.env
+**/keys
