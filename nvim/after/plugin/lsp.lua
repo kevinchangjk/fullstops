@@ -66,7 +66,8 @@ vim.lsp.config(
 				cargo = {
 					allFeatures = true,
 				},
-				checkOnSave = false,
+				checkOnSave = { enable = false },
+				diagnostics = { enable = false },
 			},
 		},
 	})

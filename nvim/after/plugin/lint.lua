@@ -49,7 +49,7 @@ lint.linters_by_ft = {
 	c = { "cpplint" },
 	cpp = { "cpplint" },
 	python = { "pylint" },
-	rust = { "bacon" },
+	rust = { "clippy" },
 	sql = { "sqlfluff" },
 	go = { "golangcilint" },
 }
