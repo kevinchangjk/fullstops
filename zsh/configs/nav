@@ -1,0 +1,69 @@
+#! /bin/zsh
+
+alias bk="cd -"
+alias i2="open"
+
+function ou() {
+  if [ "$1" ]; then
+    i=0
+    while [ $i -lt $1 ]; do
+      cd ..
+      i=$(($i + 1))
+    done
+  else
+    cd ..
+  fi
+}
+
+# autojump
+[ -f /opt/homebrew/etc/profile.d/autojump.sh ] && . /opt/homebrew/etc/profile.d/autojump.sh
+
+# checkpoint declarations
+export ARCHIVE="$REPOS/archive"
+export DRIVE="$HOME/Google Drive"
+
+# doc_start
+alias 22="v $ZSH_DOTS/configs/nav"
+alias 2.="cd $DOTS"
+alias 2a="cd $ARCHIVE"
+alias 2c="cd $HOME/.config"
+alias 2cc="cd $REPOS/code-comps"
+alias 2d="cd $HOME/Downloads"
+alias 2g="cd $DRIVE"
+alias 2l="cd $HOME/.local"
+alias 2lb="cd $HOME/.local/bin"
+alias 2ls="cd $HOME/.local/src"
+alias 2m="cd $REPOS/misc"
+alias 2r="cd $REPOS"
+alias 2v="cd $DOTS/nvim"
+alias 2z="cd $ZSH_DOTS"
+# doc_end
+
+function 2,() {
+  START="# doc_start"
+  END="# doc_end"
+  [ $(uname) = "Linux" ] && cat $ZSH_DOTS/configs/nav |
+    sed -n "/^# doc_start/,/^$START/{p;/^$END/q}" |
+    sed "s/alias //g"
+  [ $(uname) = "Darwin" ] && cat $ZSH_DOTS/configs/nav |
+    sed -n "/^# doc_start/,/^$START/p;/^$END/q" |
+    sed "s/alias //g"
+  unset START END
+  return true
+}
+
+# generic navigation
+function 2() {
+  TARGET=$(fd \
+    -t d \
+    -d 3 |
+    sed 's/^..//' |
+    fzf \
+      --height=10 +m \
+      --no-mouse \
+      --reverse \
+      --no-info \
+      --prompt="  " \
+      --color='pointer:2')
+  cd $TARGET
+}

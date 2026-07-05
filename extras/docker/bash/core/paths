@@ -1,4 +1,0 @@
-#! /bin/bash
-
-# append
-export PATH+=":/opt/local/bin";

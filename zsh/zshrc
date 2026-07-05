@@ -25,7 +25,7 @@ bindkey -e
 
 function setup() {
   sourceDirs=()
-  sourceDirs+=(core brew)
+  sourceDirs+=(core configs)
   for d in $sourceDirs[@]; do
     fs=($(find $ZSH_DOTS/$d -type f))
     for f in $fs[@]; do source "$f"; done

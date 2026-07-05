@@ -12,14 +12,13 @@ As of now, these are the available components in my configs:
 2. [Neovim](#neovim)
 3. [Tmux](#tmux)
 4. [Kitty](#kitty)
-5. [Links](#links)
-6. [Quote](#quote)
+5. [Extras](#extras)
 
 ## Shell
 
 I use macOS, and so my configs are mainly for zsh. Mainly contains a bunch of aliases, some shortcuts, and some personal touches.
 
-`core` is the main skeleton of my configs, and allows me to use zsh to a functional degree. `brew` contains additional settings that makes life easier.
+`core` is the main skeleton of my configs, and allows me to use zsh to a functional degree. `configs` contains additional settings that makes life easier.
 
 There's also a rather handy file, `zsh_cheatsheet.md`, which as the name suggests, is a cheatsheet for the zsh scripting language. Feel free to take it, since I took it from someone else too.
 
@@ -37,10 +36,6 @@ Terminal Multiplexer. Basically contains some configs. Also, the onedark color s
 
 An alternative terminal. Also contains some configs (colorscheme from the same repo as nvim), and a nice background image for the terminal.
 
-## Links
+## Extras
 
-Basically symlinks for my other components to their required locations.
-
-## Quote
-
-A completely necessary feature that displays a motivational quote whenever the terminal starts up. Have added in some inspiring quotes from personal acquaintances also, so be careful if you want to copy this.
+Contains additional configs for other stuff.
