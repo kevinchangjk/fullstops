@@ -19,3 +19,7 @@ source ./extras/scripts/kittylink
 # for p10k configs
 rm -rf ~/.p10k.zsh
 source ./extras/scripts/p10klink
+
+# for ags configs
+rm -rf ~/.config/ags/scanlist
+source ./extras/scripts/agslink

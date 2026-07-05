@@ -20,7 +20,7 @@ function ou() {
 
 # checkpoint declarations
 export ARCHIVE="$REPOS/archive"
-export DRIVE="$HOME/Google Drive"
+export DRIVE="$HOME/Google\ Drive/My\ Drive"
 
 # doc_start
 alias 22="v $ZSH_DOTS/configs/nav"
