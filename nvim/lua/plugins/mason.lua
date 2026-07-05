@@ -1,4 +1,4 @@
--- mason: lsp, dap, linters, formatters
+-- mason: lsp
 return {
 	{
 		"williamboman/mason.nvim",
@@ -94,7 +94,6 @@ return {
 			})
 		end,
 	},
-	{ "rcarriga/nvim-dap-ui", dependencies = { "mfussenegger/nvim-dap" } },
 	{
 		"mfussenegger/nvim-lint",
 		event = { "BufReadPre", "BufNewFile" },
@@ -162,51 +161,4 @@ return {
 			})
 		end,
 	},
-	{
-		"mhartington/formatter.nvim",
-		config = function()
-			local util = require("formatter.util")
-			require("formatter").setup({
-				logging = true,
-				log_level = vim.log.levels.WARN,
-				filetype = {
-					lua = { require("formatter.filetypes.lua").stylua },
-					javascript = { require("formatter.filetypes.javascript").prettier },
-					javascriptreact = { require("formatter.filetypes.javascriptreact").prettier },
-					typescript = { require("formatter.filetypes.typescript").prettier },
-					typescriptreact = { require("formatter.filetypes.typescript").prettier },
-					json = { require("formatter.filetypes.json").prettier },
-					html = { require("formatter.filetypes.html").prettier },
-					css = { require("formatter.filetypes.css").prettier },
-					yaml = { require("formatter.filetypes.yaml").prettier },
-					markdown = { require("formatter.filetypes.markdown").prettier },
-					rust = { require("formatter.filetypes.rust").rustfmt },
-					cpp = { require("formatter.filetypes.cpp").clangformat },
-					go = { require("formatter.filetypes.go").gofumpt },
-					python = { require("formatter.filetypes.python").autopep8 },
-					java = {
-						require("formatter.filetypes.java").google_java_format,
-						function()
-							return {
-								exe = "google-java-format",
-								args = { util.escape_path(util.get_current_buffer_file_path()), "--replace" },
-								stdin = true,
-							}
-						end,
-					},
-					sh = { require("formatter.filetypes.sh").shfmt },
-					bash = { require("formatter.filetypes.sh").shfmt },
-					zsh = { require("formatter.filetypes.sh").shfmt },
-					["*"] = { require("formatter.filetypes.any").remove_trailing_whitespace },
-				},
-			})
-			local nnoremap = Map.noremap("n")
-			nnoremap("<leader>w", ":Format<cr>")
-			local augroup = vim.api.nvim_create_augroup
-			local autocmd = vim.api.nvim_create_autocmd
-			augroup("__formatter__", { clear = true })
-			autocmd("BufWritePost", { group = "__formatter__", command = ":FormatWrite" })
-		end,
-	},
-	"mfussenegger/nvim-jdtls",
 }
