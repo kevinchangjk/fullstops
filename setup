@@ -2,20 +2,20 @@
 
 # for zshrc
 rm -f ~/.zshrc
-source ./scripts/zshlink
+source ./extras/scripts/zshlink
 
 # for tmux.confg
 rm -f ~/.tmux.conf
-source ./scripts/tmuxlink
+source ./extras/scripts/tmuxlink
 
 # for nvim configs
 rm -rf $XDG_CONFIG_HOME/nvim
-source ./scripts/nvimlink
+source ./extras/scripts/nvimlink
 
 # for kitty configs
 rm -rf $XDG_CONFIG_HOME/kitty
-source ./scripts/kittylink
+source ./extras/scripts/kittylink
 
 # for p10k configs
 rm -rf ~/.p10k.zsh
-source ./scripts/p10klink
+source ./extras/scripts/p10klink

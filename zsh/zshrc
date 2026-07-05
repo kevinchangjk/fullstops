@@ -39,5 +39,5 @@ autoload -U compinit
 compinit
 
 clear -x
-py "$DOTS/quote/quotes.py"
+py "$DOTS/extras/quote/quotes.py"
 birthdays date
