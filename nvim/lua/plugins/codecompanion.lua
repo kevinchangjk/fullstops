@@ -11,7 +11,7 @@ return {
 				return require("codecompanion.adapters").extend("opencode", {
 					defaults = {
 						session_config_options = {
-							model = "openai/gpt-5.4-mini",
+							model = "openai/gpt-5.6-terra",
 						},
 					},
 				})
@@ -19,9 +19,35 @@ return {
 		},
 		opts = {
 			interactions = {
+				-- Agentic chat through OpenCode.
 				chat = {
 					adapter = {
 						name = "opencode",
+						model = "openai/gpt-5.6-terra",
+					},
+				},
+
+				-- Inline edits directly through OpenAI Responses API.
+				inline = {
+					adapter = {
+						name = "openai_responses",
+						model = "gpt-5.6-terra",
+					},
+				},
+
+				-- Background tasks directly through OpenAI Responses API.
+				background = {
+					adapter = {
+						name = "openai_responses",
+						model = "gpt-5.6-terra",
+					},
+				},
+
+				-- Command generation directly through OpenAI Responses API.
+				cmd = {
+					adapter = {
+						name = "openai_responses",
+						model = "gpt-5.6-terra",
 					},
 				},
 			},
