@@ -1,3 +1,7 @@
 #! /bin/zsh
 
-ln -sf $ZSH_DOTS/nvim/configs/opencode.json $HOME/.config/opencode.json
+# OpenCode config
+ln -sf $DOTS/nvim/configs/opencode/opencode.json $HOME/.config/opencode/opencode.json
+
+# OpenCode AGENTS.md
+ln -sf $DOTS/nvim/configs/opencode/AGENTS.md $HOME/.config/opencode/AGENTS.md
