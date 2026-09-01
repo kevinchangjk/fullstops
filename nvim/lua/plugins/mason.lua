@@ -115,15 +115,6 @@ return {
 				end
 				return "." .. ext
 			end
-			lint.linters.vale.args = {
-				"--no-exit",
-				"--config",
-				vim.fn.expand("~/.config/nvim/configs/vale/.vale.ini"),
-				"--output",
-				"JSON",
-				"--ext",
-				get_cur_file_extension,
-			}
 			lint.linters_by_ft = {
 				text = { "vale" },
 				markdown = { "vale" },
@@ -144,6 +135,16 @@ return {
 				sql = { "sqlfluff" },
 				go = { "golangcilint" },
 			}
+			lint.linters.vale.args = {
+				"--no-exit",
+				"--config",
+				vim.fn.expand("~/.config/nvim/configs/vale/.vale.ini"),
+				"--output",
+				"JSON",
+				"--ext",
+				get_cur_file_extension,
+			}
+			lint.linters.clippy.ignore_exitcode = true -- stops clippy from returning exit codes when code doesn't compile
 			vim.keymap.set("n", "<leader>e", function()
 				vim.diagnostic.open_float(nil, { focus = false })
 			end, { desc = "Show diagnostic" })
